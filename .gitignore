@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+.next/
+out/
+build/
+dist/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# Local settings (not project config)
+.claude/settings.local.json
+
+# User-specific skills (not part of the template)
+.claude/skills/customize/
+.claude/skills/release/
+
+# Local temp files
+temp/
+
+# Sibling repositories, versioned separately
+/docs/
+/contracts/
+
+# Internal working documents, not published with the site
+/ORG_README.md
+/CONCEPT_BRIEF.md
+/supabase/
+/ORG_PROFILE.md
+
+# Marketing assets and source files
+/marketing-source/
+/temporal-*.mp4
+/temporal-*-banner*
+
+# Social media assets and org profile
+/social/
+/org-profile/
