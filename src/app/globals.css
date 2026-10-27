@@ -1,0 +1,688 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /*
+   * Two families. Instrument Serif at its single weight carries display text
+   * (h1, h2, the wordmark, the big figures). Figtree carries everything else,
+   * and every number is set in it with tabular figures.
+   */
+  --font-sans: var(--font-figtree), "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-figtree), "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-figtree), "Figtree", "Helvetica Neue", Arial, sans-serif;
+
+  /*
+   * Temporal palette: late light. One accent, mulberry, used at five
+   * intensities; it sits opposite the mark's cool glass rather than repeating it.
+   * Orchid, blush and apricot appear only in atmosphere: washes, the dusk
+   * gradient, the CTA panel. Grounds are warm porcelain and linen, text is a
+   * plum-tinted night. Saffron, fern and scarlet are semantic only.
+   */
+  --color-porcelain: #f8f5f2;
+  --color-white: #ffffff;
+  --color-linen: #f2ede8;
+  --color-linen-2: #e9e2db;
+  --color-seam: #e6dfd8;
+  --color-seam-soft: rgb(230 223 216 / 0.65);
+
+  --color-night: #1f1824;
+  --color-smoke: #5d5461;
+  --color-ash: #998f9a;
+  --color-pewter: #cbc2c9;
+
+  --color-mulberry: #8b2f6b;
+  --color-mulberry-deep: #6e2254;
+  --color-mulberry-muted: rgb(139 47 107 / 0.4);
+  --color-mulberry-soft: rgb(139 47 107 / 0.1);
+  --color-mulberry-faint: rgb(139 47 107 / 0.05);
+  --color-mulberry-line: rgb(139 47 107 / 0.16);
+
+  --color-orchid: #c4569a;
+  --color-blush: #f2cddd;
+  --color-apricot: #fbe3cf;
+
+  --color-saffron: #d8901f;
+  --color-saffron-deep: #9a5f0c;
+  --color-saffron-soft: rgb(216 144 31 / 0.13);
+
+  --color-fern: #34905c;
+  --color-fern-deep: #22703f;
+  --color-fern-soft: rgb(52 144 92 / 0.12);
+
+  --color-scarlet: #d4443f;
+  --color-scarlet-deep: #ac2f2b;
+  --color-scarlet-soft: rgb(212 68 63 / 0.1);
+
+  /* shadcn tokens */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-reveal: reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fill: fill 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-float-slow: float 14s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 60s linear infinite;
+}
+
+:root {
+  --background: #f8f5f2;
+  --foreground: #1f1824;
+  --card: #ffffff;
+  --card-foreground: #1f1824;
+  --popover: #ffffff;
+  --popover-foreground: #1f1824;
+  --primary: #8b2f6b;
+  --primary-foreground: #ffffff;
+  --secondary: #f2ede8;
+  --secondary-foreground: #1f1824;
+  --muted: #f2ede8;
+  --muted-foreground: #5d5461;
+  --accent: #f2ede8;
+  --accent-foreground: #1f1824;
+  --destructive: #d4443f;
+  --border: #e6dfd8;
+  --input: #e6dfd8;
+  --ring: rgb(139 47 107 / 0.35);
+  --radius: 0.75rem;
+
+  /* The accent's glow, for the primary call to action only */
+  --accent-glow: 0 10px 30px -6px rgb(139 47 107 / 0.38);
+  /* Depth: a hairline lift plus one long, very soft shadow */
+  --lift: 0 1px 2px rgb(31 24 36 / 0.04), 0 18px 40px -22px rgb(31 24 36 / 0.16);
+  --lift-hover: 0 1px 2px rgb(31 24 36 / 0.05), 0 28px 56px -24px rgb(31 24 36 / 0.24);
+  /* Grain, a fine fractal noise laid over washes of colour */
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+    font-size: 15px;
+    line-height: 1.65;
+    background-color: var(--color-porcelain);
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: rgb(196 86 154 / 0.2);
+    color: #1f1824;
+  }
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  input[type="checkbox"],
+  input[type="radio"],
+  select,
+  summary,
+  a[href],
+  .btn {
+    cursor: pointer;
+  }
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  .btn:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  /* Display text is the serif at its one weight, lightly tracked; smaller headings are the sans at 600 */
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-night);
+  }
+  h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--color-night);
+  }
+  strong {
+    font-weight: 600;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  /* Layout */
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* Numbers, addresses and hashes: the sans with tabular figures */
+  .font-mono,
+  .readout {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /*
+   * Aurora: soft washes of blush and apricot drifting behind a section, with a layer
+   * of grain to give them body. Never more than these two hues.
+   */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .aurora::before,
+  .aurora::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(80px);
+    will-change: transform;
+  }
+
+  .aurora::before {
+    width: 56vw;
+    height: 56vw;
+    max-width: 760px;
+    max-height: 760px;
+    right: -12vw;
+    top: -20vw;
+    background: radial-gradient(circle at 40% 40%, rgb(242 205 221 / 0.55), rgb(251 227 207 / 0.35) 45%, rgb(255 255 255 / 0) 72%);
+    animation: float-slow 16s ease-in-out infinite;
+  }
+
+  .aurora::after {
+    width: 42vw;
+    height: 42vw;
+    max-width: 600px;
+    max-height: 600px;
+    left: -14vw;
+    bottom: -22vw;
+    background: radial-gradient(circle at 60% 60%, rgb(251 227 207 / 0.9), rgb(255 255 255 / 0) 70%);
+    animation: float 13s ease-in-out infinite;
+  }
+
+  .aurora-faint::before,
+  .aurora-faint::after {
+    opacity: 0.6;
+  }
+
+  /* Grain overlay, laid over any wash of colour */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: var(--grain);
+    mix-blend-mode: multiply;
+  }
+
+  /* A quiet dot grid that fades out toward the edges */
+  .dotgrid {
+    background-image: radial-gradient(rgb(93 84 97 / 0.13) 1px, transparent 1.2px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 15%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 15%, transparent 100%);
+  }
+
+  /* The hero sky: the photograph, a veil that keeps white text legible, grain */
+  .sky-veil {
+    background:
+      linear-gradient(180deg, rgb(52 22 58 / 0.42) 0%, rgb(52 22 58 / 0.2) 40%, rgb(52 22 58 / 0.06) 58%, rgb(255 255 255 / 0) 72%),
+      radial-gradient(ellipse 60% 42% at 50% 34%, rgb(44 18 50 / 0.3), transparent 72%);
+  }
+
+  /* Cards: white, 24 px, lifted by one long and very soft shadow */
+  .card {
+    position: relative;
+    border-radius: 24px;
+    border: 1px solid var(--color-seam);
+    background: var(--color-white);
+    box-shadow: var(--lift);
+  }
+
+  .card-tint {
+    background: var(--color-linen);
+    border-color: var(--color-seam-soft);
+    box-shadow: none;
+  }
+
+  .card-hover {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-hover:hover {
+    border-color: var(--color-mulberry-line);
+    box-shadow: var(--lift-hover);
+    transform: translateY(-3px);
+  }
+
+  .card-accent {
+    border-color: var(--color-mulberry-line);
+    box-shadow:
+      var(--lift),
+      0 0 0 5px var(--color-mulberry-faint);
+  }
+
+  /* A nested block one step below the card it sits in */
+  .surface {
+    border-radius: 16px;
+    border: 1px solid var(--color-seam-soft);
+    background: var(--color-linen);
+  }
+
+  /* Frosted glass, for bars and chips that float over content or the sky */
+  .glass {
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgb(255 255 255 / 0.75);
+    box-shadow: 0 10px 40px -20px rgb(31 24 36 / 0.3);
+  }
+
+  /* Glass on the sky itself: a lighter, clearer pane for chips over the photograph */
+  .glass-sky {
+    background: rgb(255 255 255 / 0.16);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: #fff;
+  }
+
+  /* An accented phrase inside display text: mulberry running through orchid into apricot light */
+  .accent-word {
+    background: linear-gradient(100deg, #8b2f6b 0%, #c4569a 55%, #e5845a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .accent-bar {
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8b2f6b, #c4569a 60%, #f2cddd);
+  }
+
+  /* Overline: a pill label above a heading */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--color-mulberry-deep);
+  }
+
+  .eyebrow-pill {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 7px 12px 7px 10px;
+    border-radius: 999px;
+    background: var(--color-white);
+    border: 1px solid var(--color-seam);
+    box-shadow: 0 1px 2px rgb(31 24 36 / 0.04);
+  }
+
+  .eyebrow-plain::before {
+    display: none;
+  }
+
+  .eyebrow-muted {
+    color: var(--color-ash);
+  }
+
+  .eyebrow-muted::before {
+    background: var(--color-pewter);
+    box-shadow: none;
+  }
+
+  /* Small caps-style caption used for table heads and figure labels */
+  .caption {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+
+  /* Section index: a quiet counter */
+  .index {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-pewter);
+  }
+
+  /* Live indicator */
+  .live-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-fern);
+    box-shadow: 0 0 0 3px rgb(52 144 92 / 0.18);
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  /* The soft shadow reserved for the mark */
+  .mark-glow {
+    filter: drop-shadow(0 18px 36px rgb(139 47 107 / 0.28));
+  }
+
+  /* Icon tile: an icon inside a soft blush square */
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    color: var(--color-mulberry);
+    background: linear-gradient(160deg, rgb(242 205 221 / 0.35), rgb(251 227 207 / 0.6));
+    border: 1px solid rgb(139 47 107 / 0.12);
+  }
+
+  /* Buttons: the sans at 600, sentence case, pill shaped; the primary carries the glow */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.22s ease,
+      border-color 0.22s ease,
+      color 0.22s ease,
+      box-shadow 0.22s ease,
+      transform 0.22s ease;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-mulberry);
+    outline-offset: 3px;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    color: #fff;
+    /* The sheen sits on top of a solid colour so hover only animates the colour underneath */
+    background-color: var(--color-mulberry);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0));
+    border-color: #8b2f6b;
+    box-shadow: var(--accent-glow), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-mulberry-deep);
+    border-color: var(--color-mulberry-deep);
+    box-shadow: 0 14px 34px -8px rgb(139 47 107 / 0.5);
+  }
+
+  .btn-secondary {
+    color: var(--color-night);
+    background: var(--color-white);
+    border-color: var(--color-seam);
+    box-shadow: 0 1px 2px rgb(31 24 36 / 0.05);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-mulberry-muted);
+    color: var(--color-mulberry-deep);
+  }
+
+  /* On the sky: a solid white button and a clear glass one */
+  .btn-light {
+    color: var(--color-night);
+    background: #fff;
+    border-color: #fff;
+    box-shadow: 0 14px 34px -12px rgb(44 18 50 / 0.55);
+  }
+
+  .btn-light:hover {
+    background: var(--color-apricot);
+    border-color: var(--color-apricot);
+  }
+
+  .btn-clear {
+    color: #fff;
+    background: rgb(255 255 255 / 0.14);
+    border-color: rgb(255 255 255 / 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .btn-clear:hover {
+    background: rgb(255 255 255 / 0.24);
+  }
+
+  .btn-ghost {
+    color: var(--color-smoke);
+    background: transparent;
+  }
+
+  .btn-ghost:hover {
+    color: var(--color-mulberry-deep);
+    background: var(--color-linen);
+  }
+
+  .btn-danger {
+    color: var(--color-scarlet-deep);
+    background: var(--color-scarlet-soft);
+    border-color: rgb(212 68 63 / 0.25);
+  }
+
+  .btn-danger:hover {
+    background: var(--color-scarlet);
+    border-color: var(--color-scarlet);
+    color: #fff;
+  }
+
+  .btn-sm {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+
+  .btn-lg {
+    padding: 16px 26px;
+    font-size: 15px;
+  }
+
+  /* Inputs */
+  .input {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--color-seam);
+    background: var(--color-white);
+    padding: 11px 14px;
+    font-size: 14.5px;
+    color: var(--color-night);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .input::placeholder {
+    color: var(--color-pewter);
+  }
+
+  .input:focus {
+    border-color: var(--color-mulberry);
+    box-shadow: 0 0 0 4px var(--color-mulberry-soft);
+  }
+
+  .input:disabled,
+  .input[readonly] {
+    background: var(--color-linen);
+    color: var(--color-smoke);
+  }
+
+  /* Hide scrollbars on horizontal rails */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* A hairline rule that fades at both ends */
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-seam) 12%, var(--color-seam) 88%, transparent);
+  }
+
+  /* Tables */
+  .ledger th {
+    border-bottom: 1px solid var(--color-seam);
+  }
+
+  .ledger td {
+    border-bottom: 1px solid var(--color-seam-soft);
+  }
+
+  .ledger tbody tr:last-child > td {
+    border-bottom: 0;
+  }
+
+  .ledger tbody tr:hover > td {
+    background: var(--color-mulberry-faint);
+  }
+}
+
+/* Animations */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-24px, 18px, 0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.32s; }
+.delay-4 { animation-delay: 0.44s; }
+.delay-5 { animation-delay: 0.56s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Large figures stay in the sans so digits read cleanly and line up; the serif
+ * is for words. Unlayered so it outranks the generated font-display utility.
+ */
+.readout.font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
