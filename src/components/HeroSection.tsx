@@ -47,6 +47,8 @@ export function HeroSection() {
             Temporal runs a single order book between holders of tokenized stocks and holders of USDG. A borrower puts up
             Stock Tokens with a ceiling on the rate. Each lender funds a slice at a price of their own, and every match is
             recorded on-chain.
+            <br />
+            $TEMPORAL - 0xd191f0d533c6d6cc8f218eb161a18b29fbcac53d
           </p>
 
           <div className="animate-reveal delay-3 mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
